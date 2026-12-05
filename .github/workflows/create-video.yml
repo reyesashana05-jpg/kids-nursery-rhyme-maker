@@ -1,0 +1,38 @@
+
+name: Create Kids Nursery Rhyme Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-video:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install requirements
+        run: |
+          pip install -r requirements.txt
+
+      - name: Generate nursery rhyme video
+        run: |
+          python kids_video.py
+
+      - name: Upload MP4 video
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-nursery-rhyme-video
+          path: kids_nursery_rhyme.mp4
+          retention-days: 7
